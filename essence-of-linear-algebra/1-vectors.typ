@@ -1,45 +1,12 @@
 #import "@preview/cetz:0.5.3"
 
-#set page(fill: rgb("#1e1e2e"))
-#set text(fill: rgb("#cdd6f4"))
+#import "/lib/template.typ": template
+#import "/lib/graphs.typ": *
 
-#set math.mat(delim: "[")
-#set math.vec(delim: "[")
-
-#let axes(x-min, x-max, y-min, y-max, tick: 0.1) = {
-  import cetz.draw: *
-
-  //x-axis
-  line((x-min, 0), (x-max, 0), mark: (start: ">", end: ">", fill: white, scale: 1))
-  //y-axis
-  line((0, y-min), (0, y-max), mark: (start: ">", end: ">", fill: white, scale: 1))
-
-  for x in range(x-min + 1, x-max) {
-    if x != 0 { line((x, -tick), (x, tick)) }
-  }
-  for y in range(y-min + 1, y-max) {
-    if y != 0 { line((-tick, y), (tick, y)) }
-  }
-}
-
-#let plot-vector(x, y) = {
-  import cetz.draw: *
-
-  line((0, 0), (x, y), stroke: yellow, mark: (end: ">", fill: yellow, scale: 1.8))
-
-  line((0, 0), (x, 0), stroke: green, mark: (fill: green, scale: 1.8))
-
-  line((x, 0), (x, y), stroke: red, mark: (fill: red, scale: 1.8))
-}
-
-#let vector(x, y, color) = {
-  import cetz.draw: *
-
-  line((0, 0), (x, y), stroke: color, mark: (end: ">", fill: color, scale: 1.8))
-}
+#show: template
 
 = How to think of Vectors?
-Well, Physicians and Mathematicians think of them in two different ways but it doesn't seem to matter whether you think of vectors as a line in space or as a pair of numbers representing that line in space. Still, for the purpose of following along, the instructor recommends that you think of vector as a line in space, made using that pair of numbers, here's how.
+Well, Physics and Computer Science initially teaches them in two different ways but it doesn't seem to matter whether you think of vectors as a line in space or as a pair of numbers representing that line in space. Still, for the purpose of following along, the instructor recommends that you think of vector as a line in space, made using that pair of numbers, here's how.
 
 = Vector Representation
 $ vec(x, y) $
@@ -63,7 +30,7 @@ For example, $vec(4, 5)$ will look like this
   content((4 - 1, 4 + 0.9), text(fill: yellow)[$vec(4, 5, delim: "[")$])
 }))
 
-The same idea can be extended to 3-d with triplet of numbers. Every vector is only associated with one pair of numbers and every pair is associated with only one vector.
+The same idea can be extended to 3-D with triplet of numbers. Every vector is only associated with one pair of numbers and every pair is associated with only one vector.
 
 = Vector Addition
 
